@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenido a Docker</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f8fc;
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-y: auto;
+    }
+
+    .contenedor {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 80%;
+      max-width: 800px;
+      padding: 30px 40px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .logo {
+      width: 100px;
+      height: auto;
+      margin-bottom: 20px;
+      animation: flotar 3s ease-in-out infinite;
+    }
+
+    h1 {
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #0056b3;
+      margin-top: 25px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    ul {
+      text-align: left;
+      margin: 10px 0 20px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    pre {
+      text-align: left;
+      background: #f2f8fc;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+
+    button {
+      width: 60%;
+      margin-top: 25px;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .creditos {
+      font-size: 13px;
+      color: #555;
+      margin-top: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <img src="img/logo.png" alt="Logo de Docker" class="logo">
+    <h1>¡Hola desde Docker!</h1>
+
+    <p>
+      Docker es una plataforma de código abierto que permite crear, implementar y ejecutar aplicaciones dentro de 
+      <strong>contenedores</strong>. Estos contenedores agrupan el código, las dependencias y configuraciones necesarias 
+      para que una aplicación funcione de manera consistente en cualquier entorno.
+    </p>
+
+    <h2>🔹 ¿Por qué usar Docker?</h2>
+    <ul>
+      <li>Permite ejecutar aplicaciones de forma aislada y segura.</li>
+      <li>Facilita la portabilidad: tu app corre igual en cualquier sistema.</li>
+      <li>Reduce errores al desplegar software entre entornos (desarrollo, pruebas y producción).</li>
+      <li>Optimiza el uso de recursos del sistema.</li>
+    </ul>
+
+    <h2>🔹 Ejemplo: crear un contenedor con PHP</h2>
+    <p>
+      A continuación, se muestra un ejemplo básico de cómo ejecutar un contenedor con <strong>PHP</strong> usando Docker:
+    </p>
+
+    <pre>
+# 1️⃣ Crear un archivo PHP de prueba
+echo  index.php
+
+# 2️⃣ Ejecutar un contenedor con PHP y servidor embebido
+docker run -d -p 8080:80 -v $(pwd):/var/www/html php:8.2-apache
+
+# 3️⃣ Abrir en el navegador
+http://localhost:8080
+    </pre>
+
+    <p>
+      Este ejemplo crea un pequeño servidor web usando la imagen oficial de PHP con Apache.  
+      Monta tu archivo local <code>index.php</code> dentro del contenedor, para que puedas ver la página generada por PHP en tu navegador.
+    </p>
+
+    <h2>🔹 Componentes principales</h2>
+    <ul>
+      <li><strong>Imagen:</strong> plantilla base con el software y dependencias necesarias.</li>
+      <li><strong>Contenedor:</strong> instancia ejecutable de una imagen.</li>
+      <li><strong>Dockerfile:</strong> archivo que contiene las instrucciones para crear una imagen personalizada.</li>
+    </ul>
+
+    <h2>🔹 Beneficios en entornos reales</h2>
+    <p>
+      Las empresas utilizan Docker para modernizar su infraestructura, automatizar despliegues y reducir costos de mantenimiento.  
+      Con Docker y PHP, puedes crear aplicaciones web portátiles, consistentes y fáciles de desplegar en cualquier servidor o nube.
+    </p>
+
+    <p class="creditos">
+      Creado por <strong>Isaac Martínez</strong>, <strong>Kevin Alberto García</strong> y <strong>Brandon Misael Pérez</strong>  
+      en <strong>El Salvador</strong>
+    </p>
+
+    <button onclick="logout()">Cerrar sesión</button>
+  </div>
+
+  <script>
+    // Verificar si el usuario inició sesión
+    if (sessionStorage.getItem('logueado') !== 'true') {
+      window.location.href = 'login.html';
+    }
+
+    // Función de cierre de sesión
+    function logout() {
+      sessionStorage.removeItem('logueado');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

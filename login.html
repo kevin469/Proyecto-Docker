@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .logo {
+      width: 90px;
+      height: auto;
+      margin-bottom: 15px;
+      animation: flotar 3s ease-in-out infinite;
+    }
+
+    h1 {
+      color: #007bff;
+      margin-bottom: 15px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    input {
+      width: 85%;
+      max-width: 250px;
+    }
+
+    button {
+      width: 90%;
+      max-width: 250px;
+      font-weight: bold;
+    }
+
+    p {
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <img src="img/logo.png" alt="Logo de Docker" class="logo">
+    <h1>Acceso a la página Docker</h1>
+
+    <form id="loginForm">
+      <input type="text" id="usuario" placeholder="Usuario" required><br>
+      <input type="password" id="clave" placeholder="Contraseña" required><br>
+      <button type="submit">Iniciar sesión</button>
+    </form>
+
+    <p>¿No tienes cuenta? <a href="#" id="registrarseLink">Regístrate aquí</a></p>
+
+    <form id="registerForm" style="display:none;">
+      <input type="text" id="nuevoUsuario" placeholder="Nuevo usuario" required><br>
+      <input type="password" id="nuevaClave" placeholder="Nueva contraseña" required><br>
+      <button type="submit">Registrar</button>
+      <p>¿Ya tienes cuenta? <a href="#" id="volverLogin">Volver al inicio de sesión</a></p>
+    </form>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const registrarseLink = document.getElementById('registrarseLink');
+    const volverLogin = document.getElementById('volverLogin');
+
+    // Mostrar formulario de registro
+    registrarseLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      loginForm.style.display = 'none';
+      registerForm.style.display = 'flex';
+    });
+
+    // Volver al login
+    volverLogin.addEventListener('click', (e) => {
+      e.preventDefault();
+      registerForm.style.display = 'none';
+      loginForm.style.display = 'flex';
+    });
+
+    // Guardar usuario
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('nuevoUsuario').value;
+      const pass = document.getElementById('nuevaClave').value;
+      localStorage.setItem('usuario', user);
+      localStorage.setItem('clave', pass);
+      alert('Usuario registrado correctamente. Ahora inicia sesión.');
+      registerForm.style.display = 'none';
+      loginForm.style.display = 'flex';
+    });
+
+    // Verificar usuario
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('usuario').value;
+      const pass = document.getElementById('clave').value;
+      const storedUser = localStorage.getItem('usuario');
+      const storedPass = localStorage.getItem('clave');
+
+      if (user === storedUser && pass === storedPass) {
+        sessionStorage.setItem('logueado', 'true');
+        window.location.href = 'index.html';
+      } else {
+        alert('Usuario o contraseña incorrectos.');
+      }
+    });
+  </script>
+</body>
+</html>
